@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brickfolio — LEGO Collection Tracker</title>
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="mark">B</div><div><h1>Brickfolio</h1><small>Your LEGO collection, organized.</small></div></div><div class="topright"><span class="dbstatus" id="dbstatus">● Local database</span><button class="secondary small" onclick="exportData()">Export data</button></div></header>
+<nav class="tabs">
+<button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="explore">Explore LEGO Sets</button><button class="tab" data-tab="collection">My Collection <span id="ownedBadge"></span></button><button class="tab" data-tab="wishlist">Wishlist <span id="wishBadge"></span></button>
+</nav>
+<main>
+<section id="dashboard">
+<h2>Dashboard</h2><p class="sub">A quick look at your LEGO collection.</p>
+<div class="stats">
+<div class="stat"><label><i class="dot"></i>Total sets owned</label><strong id="statOwned">0</strong></div>
+<div class="stat"><label><i class="dot"></i>Total pieces collected</label><strong id="statPieces">0</strong></div>
+<div class="stat"><label><i class="dot"></i>Sets in wishlist</label><strong id="statWish">0</strong></div>
+<div class="stat"><label><i class="dot"></i>Retired sets</label><strong id="statRetired">0</strong></div>
+<div class="stat"><label><i class="dot"></i>Available sets</label><strong id="statAvailable">0</strong></div>
+</div>
+<div class="panel"><div class="panelhead"><h3>Recently added to your collection</h3><button class="secondary small" onclick="switchTab('collection')">View collection →</button></div><div id="recent" class="recent"></div></div>
+<div class="panel"><div class="panelhead"><h3>LEGO database</h3><span class="tag" id="dbcount">29,021 sets loaded</span></div><p class="muted" style="margin:0;font-size:13px">Search the imported catalogue by set number or name. Your owned sets and wishlist are saved separately in this browser using persistent local storage.</p></div>
+</section>
+<section id="explore" class="hidden">
+<h2>Explore LEGO Sets</h2><p class="sub">Search the catalogue and inspect the eight set details.</p>
+<div class="toolbar"><div class="search"><span>⌕</span><input id="exploreSearch" placeholder="Search by set number or set name…" autocomplete="off"></div><select id="exploreSort"><option value="name">Sort: Set name</option><option value="number">Set number</option><option value="year">Release year</option><option value="pieces">Piece count</option></select><select id="exploreFilter"><option value="all">All availability</option><option value="available">Available</option><option value="retired">Retired</option><option value="unknown">Unknown</option></select></div>
+<div id="exploreResults" class="results"></div><div class="pagination"><span id="exploreCount"></span><div><button class="secondary small" onclick="pageExplore(-1)">Previous</button> <button class="secondary small" onclick="pageExplore(1)">Next</button></div></div>
+</section>
+<section id="collection" class="hidden">
+<h2>My Collection</h2><p class="sub">Only LEGO sets you have marked as owned appear here.</p>
+<div class="toolbar"><div class="search"><span>⌕</span><input id="collectionSearch" placeholder="Search your collection…"></div><select id="collectionSort"><option value="number">Set number</option><option value="name">Set name</option><option value="year">Release year</option><option value="pieces">Piece count</option></select><button class="secondary" onclick="exportList('collection')">Export CSV</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import CSV</button><input id="importFile" type="file" accept=".csv,text/csv" class="hidden"></div>
+<div id="collectionResults" class="gridcards"></div>
+</section>
+<section id="wishlist" class="hidden">
+<h2>Wishlist</h2><p class="sub">Keep track of the sets you want to collect next.</p>
+<div class="toolbar"><div class="search"><span>⌕</span><input id="wishlistSearch" placeholder="Search your wishlist…"></div><button class="secondary" onclick="exportList('wishlist')">Export CSV</button></div>
+<div id="wishlistResults" class="gridcards"></div>
+</section>
+</main><footer>Brickfolio · Personal LEGO tracker · Data imported from your LEGO_Set_Database_by_Theme workbook</footer>
+</div>
+<div id="dialogHost"></div>
+<script src="data/catalogue.js"></script>
+<script src="js/app.js"></script>
+<div id="undo" style="display:none;position:fixed;bottom:14px;left:14px;background:#191919;color:#fff;padding:10px 14px;border-radius:10px;z-index:9"></div>
+<input type="file" id="setFile" accept=".csv,.xlsx,.xls" hidden>
+<script src="js/features.js"></script>
+</body></html>
